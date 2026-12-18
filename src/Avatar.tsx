@@ -6,7 +6,8 @@ import { ok } from './looks.ts';
 import { type AvatarOptions, rngFromSeed } from './options.ts';
 import { accessoryNodes, sceneLayers } from './scene.ts';
 import { type Box, shapeStyle } from './shapes.ts';
-import { type Node, toVNode } from './tree.ts';
+import type { Node } from './tree.ts';
+import { toVNode } from './vnode.ts';
 
 type CSS = Record<string, string | number | undefined>;
 

@@ -7,6 +7,7 @@ import { radiusPath, shapePath } from './shapes.ts';
 import { toMarkup } from './tree.ts';
 
 export { radiusPath };
+export type { AvatarOptions } from './options.ts';
 
 export type SvgOptions = {
   /** Set it when inlining several SVGs into one page. */

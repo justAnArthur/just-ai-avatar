@@ -1,4 +1,3 @@
-import { h, type VNode } from 'preact';
 import { toHex } from './color-convert.ts';
 
 type Value = string | number | undefined;
@@ -33,9 +32,4 @@ export function toMarkup(node: Node | string): string {
     .map(([k, v]) => ` ${attr(k, v)}`)
     .join('');
   return node.children.length ? `<${node.tag}${attrs}>${node.children.map(toMarkup).join('')}</${node.tag}>` : `<${node.tag}${attrs}/>`;
-}
-
-export function toVNode(node: Node | string): VNode | string {
-  if (typeof node === 'string') return node;
-  return h(node.tag, node.attrs as Record<string, unknown>, ...node.children.map(toVNode));
 }
