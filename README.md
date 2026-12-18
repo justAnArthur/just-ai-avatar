@@ -116,6 +116,21 @@ import { renderAvatarSVG } from '@justanarthur/just-ai-avatar';
 const svg = renderAvatarSVG({ seed: 'bob', size: 512 });
 ```
 
+Without Preact, from `@justanarthur/just-ai-avatar/svg`: the same function from an entry that imports no
+framework, so a React (or Vue, Svelte, plain DOM) app draws the avatar without installing Preact, which is an
+optional peer:
+
+```tsx
+import { renderAvatarSVG } from '@justanarthur/just-ai-avatar/svg';
+
+function AgentFace({ seed, size = 40 }: { seed: string; size?: number }) {
+  const src = `data:image/svg+xml,${encodeURIComponent(renderAvatarSVG({ seed, size }))}`;
+  return <img src={src} width={size} height={size} alt="" />;
+}
+```
+
+It is the still frame: the live blink, float and moods are the Preact component's and the web component's.
+
 In the browser, PNG and JPEG are rendered from that SVG onto a canvas:
 
 ```ts

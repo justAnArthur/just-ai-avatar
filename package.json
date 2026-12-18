@@ -1,7 +1,7 @@
 {
   "name": "@justanarthur/just-ai-avatar",
   "version": "0.6.0",
-  "description": "AI avatars in glow, flat, plush and clay looks, with accessories and animated moods, as a Preact component",
+  "description": "AI avatars in glow, flat, plush and clay looks, with accessories and animated moods, as a Preact component, and as a still SVG string for any framework",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -28,6 +28,10 @@
       "types": "./dist/server.d.ts",
       "import": "./dist/server.js"
     },
+    "./svg": {
+      "types": "./dist/svg.d.ts",
+      "import": "./dist/svg.js"
+    },
     "./element": {
       "types": "./dist/element.d.ts",
       "import": "./dist/element.js"
@@ -45,7 +49,7 @@
   "sideEffects": false,
   "scripts": {
     "dev": "bun --hot ./playground/index.html",
-    "build": "rm -rf dist && bun build ./src/index.ts ./src/server.ts ./src/element.ts ./src/export.ts --outdir dist --splitting --target browser --external preact --external preact-render-to-string --minify && tsc -p tsconfig.build.json && bun scripts/fix-dts.ts",
+    "build": "rm -rf dist && bun build ./src/index.ts ./src/server.ts ./src/svg.ts ./src/element.ts ./src/export.ts --outdir dist --splitting --target browser --external preact --external preact-render-to-string --minify && tsc -p tsconfig.build.json && bun scripts/fix-dts.ts",
     "build:playground": "bun scripts/build-playground.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
@@ -73,5 +77,10 @@
     "tailwind-merge": "^3.7.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2"
+  },
+  "peerDependenciesMeta": {
+    "preact": {
+      "optional": true
+    }
   }
 }
